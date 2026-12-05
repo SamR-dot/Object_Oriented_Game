@@ -8,6 +8,8 @@ Platform p;
 //Int section
 int backGradientTimer = 0;
 
+PVector platPos;
+
 //Boolean section
 boolean goLeft;
 boolean goRight;

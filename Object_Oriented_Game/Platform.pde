@@ -1,6 +1,6 @@
 class Platform{
   
-  PVector platPos;
+  
   
   Platform(float tempPX, float tempYP){
     platPos = new PVector(tempPX, tempYP);
