@@ -1,28 +1,56 @@
-
 //Welcome to the colour palet section, everything WILL be consistent
 color skyline = color(165, 125, 255);
 
-int test = 0;
+int backGradientTimer = 0;
+boolean goLeft;
+boolean goRight;
+Character c;
 
 
-void setup(){
+void setup() {
   size(400, 800);
-  rectMode(CORNERS);
+  c = new Character(200, 500, 2, 2, 0, 0);
 }
 
-void draw(){
+void draw() {
   background(0);
   //For statement cause the background to become a dusk gradient
-  for(int i = 0; i < height; i = i + 100){
+  rectMode(CORNERS);
+  for (int i = 0; i < height; i = i + 100) {
     fill(skyline);
     noStroke();
     rect(0, i, width, i+100); //Prints the rectangle
     skyline = skyline - 25; //Changes the rectangles colour for each itteration
-    test++;
+    backGradientTimer++;
     //The if statement is here so it can be reset back to it's point of origin (And so we don't get hit with a flashbang)
-    if (test == 8){
+    if (backGradientTimer == 8) {
       skyline = color(165, 125, 255);
-      test = 0;
+      backGradientTimer = 0;
     }
   }
+
+  c.display(); //Creates a player character (See Character Class)
+  c.movement(); //Gives player character movement (See Character Class)
+}
+
+void keyPressed() {
+  //Allows both keys to be held down without movement getting screwy
+  //If a or left arrow is pressed, character will go left
+  if (key == 'a' || keyCode == LEFT) {
+    goLeft = true;
+  }
+  //If d or right arrow is pressed, character will go right
+  if (key == 'd' || keyCode == RIGHT) {
+    goRight = true;
+  }
+}
+
+void keyReleased(){
+  //Once one key is released, the other will keep going
+  if (key == 'a' || keyCode == LEFT) {
+    goLeft = false;
+    }
+  if (key == 'd' || keyCode == RIGHT) {
+    goRight = false;
+    }
 }
