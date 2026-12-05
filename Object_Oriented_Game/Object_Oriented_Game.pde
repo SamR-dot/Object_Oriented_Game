@@ -1,16 +1,22 @@
 //Welcome to the colour palet section, everything WILL be consistent
 color skyline = color(165, 125, 255);
 
+//Class section
+Character c;
+Platform p; 
+
+//Int section
 int backGradientTimer = 0;
+
+//Boolean section
 boolean goLeft;
 boolean goRight;
 boolean jump;
-Character c;
-
 
 void setup() {
   size(400, 800);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
+  p = new Platform(200, 600);
 }
 
 void draw() {
@@ -29,9 +35,12 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-
+  
+  //Character class
   c.display(); //Creates a player character (See Character Class)
   c.movement(); //Gives player character movement (See Character Class)
+  
+  p.display();
 }
 
 void keyPressed() {
