@@ -3,13 +3,17 @@ class Character {
   PVector charPos;
   PVector charVelo;
   PVector charAccel;
+  float charGravity;
+  float charBoost;
 
 
 
-  Character(float tempXP, float tempYP, float tempXV, float tempYV, float tempXA, float tempYA) {
+  Character(float tempXP, float tempYP, float tempXV, float tempYV, float tempXA, float tempYA, float tempG, float tempB) {
     charPos = new PVector(tempXP, tempYP);
     charVelo = new PVector(tempXV, tempYV);
     charAccel = new PVector(tempXA, tempYA);
+    charGravity = tempG;
+    charBoost = tempB;
   }
 
   void display() {
@@ -23,6 +27,7 @@ class Character {
   }
 
   void movement() {
+
     //Changes characters position to the left
     if (goLeft == true) {
       charPos.x = charPos.x - charVelo.x;
@@ -31,5 +36,18 @@ class Character {
     if (goRight == true) {
       charPos.x = charPos.x + charVelo.x;
     }
+    //Causes player to jump (Can be held down which causes issues; add a timer maybe)
+    if (jump == true) {
+      charBoost = -1.3;
+    } else {
+      charBoost = 0;
+    }
+
+
+
+    //Gravity
+    charAccel.y = charGravity + charBoost;
+    charVelo.y = charVelo.y + charAccel.y;
+    charPos.y = charPos.y + charVelo.y;
   }
 }

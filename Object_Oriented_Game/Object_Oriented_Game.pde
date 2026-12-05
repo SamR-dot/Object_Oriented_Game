@@ -4,12 +4,13 @@ color skyline = color(165, 125, 255);
 int backGradientTimer = 0;
 boolean goLeft;
 boolean goRight;
+boolean jump;
 Character c;
 
 
 void setup() {
   size(400, 800);
-  c = new Character(200, 500, 2, 2, 0, 0);
+  c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
 }
 
 void draw() {
@@ -43,14 +44,22 @@ void keyPressed() {
   if (key == 'd' || keyCode == RIGHT) {
     goRight = true;
   }
+  //If spacebar is pressed, character will jump
+  if (key == ' ') {
+    jump = true;
+  }
 }
 
-void keyReleased(){
+void keyReleased() {
   //Once one key is released, the other will keep going
   if (key == 'a' || keyCode == LEFT) {
     goLeft = false;
-    }
+  }
   if (key == 'd' || keyCode == RIGHT) {
     goRight = false;
-    }
+  }
+  //Gravity will kick back in
+  if (key == ' ') {
+    jump = false;
+  }
 }
