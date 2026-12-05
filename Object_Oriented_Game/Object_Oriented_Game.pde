@@ -3,8 +3,11 @@ color skyline = color(165, 125, 255);
 
 //Class section
 Boss b;
+BossHand bh;
 Character c;
 Platform[] p;
+
+float playerMemory;
 
 //Int section
 int backGradientTimer = 0;
@@ -17,12 +20,12 @@ float[] platformMemoryY;
 boolean goLeft;
 boolean goRight;
 boolean jump;
-
-//(200, 600);
+boolean attackOn;
 
 void setup() {
   size(400, 800);
   b = new Boss();
+  bh = new BossHand(330, 100, 0, 0);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   p = new Platform[12];
   platformMemoryX = new float[12];
@@ -54,17 +57,22 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-  
+
   //Boss class
   b.display();
-  
+
   //Character class
   c.display(); //Creates a player character (See Character Class)
   c.movement(); //Gives player character movement (See Character Class)
 
+  //Platform class
   for (int i = 0; i < p.length; i++) {
     p[i].display();
   }
+  
+  //BossHand class
+  bh.display();
+  bh.attack();
 }
 
 void keyPressed() {
@@ -80,6 +88,11 @@ void keyPressed() {
   //If spacebar is pressed, character will jump
   if (key == ' ') {
     jump = true;
+  }
+  //Temp button to check if boss hand attack works
+  if (key == 'k') {
+    println("Attack Dammit");
+    attackOn = !attackOn;
   }
 }
 

@@ -63,5 +63,7 @@ class Character {
         charGravity = gravityCheckpoint;
       }
     }
+    
+    playerMemory = charPos.y;
   }
 }
