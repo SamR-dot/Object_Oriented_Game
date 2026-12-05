@@ -15,6 +15,7 @@ class Character {
     charAccel = new PVector(tempXA, tempYA);
     charGravity = tempG;
     charBoost = tempB;
+    //Used so I can reference the OG gravity if charGravity gets overwriten
     gravityCheckpoint = charGravity;
   }
 
@@ -29,7 +30,7 @@ class Character {
   }
 
   void movement() {
-    
+
     //Changes characters position to the left
     if (goLeft == true) {
       charPos.x = charPos.x - charVelo.x;
@@ -45,21 +46,22 @@ class Character {
     } else {
       charBoost = 0;
     }
-    
-    
-
 
     //Gravity
     charAccel.y = charGravity + charBoost;
     charVelo.y = charVelo.y + charAccel.y;
     charPos.y = charPos.y + charVelo.y;
     //Kills gravity
-    if (charPos.y >= platPos.y -20 && charPos.y <= platPos.y +20 && charPos.x >= platPos.x -30 && charPos.x <= platPos.x +30){
-      charVelo.y = 0;
-      charPos.y = platPos.y -20;
-      charGravity = 0;
-    }else{
-      charGravity = gravityCheckpoint;
+    for (int i = 0; i < p.length; i++) {
+      //platformMemory is stored from the main file and makes it so that the character can have collison with all platforms
+      if (charPos.y >= platformMemoryY[i] -20 && charPos.y <= platformMemoryY[i] +20 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
+        charVelo.y = 0;
+        //Teleports character to the top of the platform so their actually on it
+        charPos.y = platformMemoryY[i] -20;
+        charGravity = 0;
+      } else {
+        charGravity = gravityCheckpoint;
+      }
     }
   }
 }

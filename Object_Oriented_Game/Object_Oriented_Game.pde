@@ -3,22 +3,37 @@ color skyline = color(165, 125, 255);
 
 //Class section
 Character c;
-Platform p; 
+Platform[] p;
 
 //Int section
 int backGradientTimer = 0;
 
-PVector platPos;
+//Pieces need to make the platforms Arrays
+float[] platformMemoryX;
+float[] platformMemoryY;
 
 //Boolean section
 boolean goLeft;
 boolean goRight;
 boolean jump;
 
+//(200, 600);
+
 void setup() {
   size(400, 800);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
-  p = new Platform(200, 600);
+  p = new Platform[12];
+  platformMemoryX = new float[12];
+  platformMemoryY = new float[12];
+  //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
+  for (int i = 0; i < p.length; i++) {
+    platformMemoryX[i] = random(50, 350);
+    platformMemoryY[i] = random(200, 800);
+  }
+  //Inputs the locations for each platform
+  for (int i = 0; i < p.length; i++) {
+    p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
+  }
 }
 
 void draw() {
@@ -37,12 +52,14 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-  
+
   //Character class
   c.display(); //Creates a player character (See Character Class)
   c.movement(); //Gives player character movement (See Character Class)
-  
-  p.display();
+
+  for (int i = 0; i < p.length; i++) {
+    p[i].display();
+  }
 }
 
 void keyPressed() {
