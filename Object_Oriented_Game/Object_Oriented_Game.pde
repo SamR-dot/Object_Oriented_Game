@@ -2,6 +2,7 @@
 color skyline = color(165, 125, 255);
 
 //Class section
+Boss b;
 Character c;
 Platform[] p;
 
@@ -21,6 +22,7 @@ boolean jump;
 
 void setup() {
   size(400, 800);
+  b = new Boss();
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   p = new Platform[12];
   platformMemoryX = new float[12];
@@ -52,7 +54,10 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-
+  
+  //Boss class
+  b.display();
+  
   //Character class
   c.display(); //Creates a player character (See Character Class)
   c.movement(); //Gives player character movement (See Character Class)
