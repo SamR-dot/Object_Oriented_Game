@@ -6,7 +6,8 @@ Boss b;
 BossHand bh;
 Character c;
 Platform[] p;
-PlayerHealth[] ph;
+//Player Health has been changed from an array to an array list because it allows the objects to be removed easier
+ArrayList<PlayerHealth> playerHealth;
 
 float playerMemory;
 float attackGen;
@@ -32,7 +33,7 @@ void setup() {
   bh = new BossHand(330, 100, 0, 0);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   p = new Platform[12];
-  ph = new PlayerHealth[4];
+  playerHealth = new ArrayList<PlayerHealth>();
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
   //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
@@ -45,8 +46,8 @@ void setup() {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
   }
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
-  for (int i = 0; i < ph.length; i++){
-    ph[i] = new PlayerHealth(420 + healthSidestep, 30);
+  for (int i = 0; i < 4; i++){
+    playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
     healthSidestep = healthSidestep + 20;
   }
 }
@@ -107,8 +108,8 @@ void draw() {
   fill(50);
   rect(400, 0, 500, 800);
   //Displays all health pieces
-  for (int i = 0; i < ph.length; i++) {
-    ph[i].display();
+  for (PlayerHealth ph : playerHealth) {
+    ph.display();
   }
 }
 
@@ -130,6 +131,11 @@ void keyPressed() {
   if (key == 'k') {
     println("Attack Dammit");
     attackOn = !attackOn;
+  }
+  //Temp button that removes player health
+  if (key == 'o') {
+    println("Hurts");
+    playerHealth.remove(0);
   }
 }
 
