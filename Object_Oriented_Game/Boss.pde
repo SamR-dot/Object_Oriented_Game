@@ -9,17 +9,16 @@ class Boss{
   void attack(){
     //Boss's attack rng picker
     attackTimer++;
-    println(attackTimer);
     //println(attackTimer);
     if (attackTimer > 550) {
       //Will randomly select from between two different attacks
       attackGen = random(0, 2);
       if (attackGen <= 1) {
-        attackOn = true;
+        attackHandOn = true;
         attackTimer=0;
       }
       if (attackGen > 1) {
-        println("Better Luck Next Time");
+        attackBombOn = true;
         attackTimer=0;
       }
     }

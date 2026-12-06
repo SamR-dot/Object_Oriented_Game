@@ -17,7 +17,7 @@ class BossHand {
 
   void display() {
     //If false, attack isn't heppening
-    if (attackOn == false) {
+    if (attackHandOn == false) {
       rectMode(CENTER);
       fill(255, 255, 10);
       rect(bosHanPos.x, bosHanPos.y, 50, 75);
@@ -29,7 +29,7 @@ class BossHand {
 
   void attack() {
     //If true, attack is happening
-    if (attackOn == true) {
+    if (attackHandOn == true) {
       //Wind-up timer for the punch
       punchTimer++;
       //The fist will follow the character's location before the punch
@@ -61,7 +61,7 @@ class BossHand {
         //Sets the hand back to it's neutral state
         if (punch <= -300) {
           println("Punched");
-          attackOn = false;
+          attackHandOn = false;
         }
       }
     }

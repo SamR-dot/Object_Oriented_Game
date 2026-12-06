@@ -3,6 +3,7 @@ color skyline = color(165, 125, 255);
 
 //Class section
 Boss b;
+BossBomb bb;
 BossHand bh;
 Character c;
 DeathScreen ds;
@@ -29,13 +30,15 @@ float[] platformMemoryY;
 boolean goLeft;
 boolean goRight;
 boolean jump;
-boolean attackOn;
+boolean attackHandOn;
+boolean attackBombOn;
 boolean damageCooldown;
 boolean playerDead;
 
 void setup() {
   size(500, 800);
   b = new Boss();
+  bb = new BossBomb(0, 0, 0, 0, 0, 0);
   bh = new BossHand(330, 100, 0, 0);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   ds = new DeathScreen();
@@ -103,7 +106,11 @@ void draw() {
     for (int i = 0; i < p.length; i++) {
       p[i].display();
     }
-
+    
+    //BossBomb class
+    bb.handDisplay();
+    bb.bombObject();
+    
     //BossHand class
     bh.display();
     bh.attack();
@@ -138,7 +145,12 @@ void keyPressed() {
   //Temp button to check if boss hand attack works
   if (key == 'k') {
     println("Attack Dammit");
-    attackOn = !attackOn;
+    attackHandOn = !attackHandOn;
+  }
+  //Temp button to check if boss bomb attack works
+  if (key == 'l') {
+    println("Attack Dammit 2");
+    attackBombOn = !attackBombOn;
   }
   //Temp button that removes player health
   if (key == 'o') {
