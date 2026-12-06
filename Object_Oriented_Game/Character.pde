@@ -63,12 +63,11 @@ class Character {
         charGravity = gravityCheckpoint;
       }
     }
-    
-    //Teleports character back onto the screen if they fall too far down
+    //Teleports character back onto the screen if they fall too far down, damages them as well
     if (charPos.y > 850){
       charPos.y = 250;
+      playerHealth.remove(0);
     }
-    
     //Teleports character on either the left or right side depending on where they've strayed too far from
     if (charPos.x > 420){
       charPos.x = 0;
@@ -76,7 +75,7 @@ class Character {
     if (charPos.x < -20){
       charPos.x = 400;
     }
-    
-    playerMemory = charPos.y;
+    playerMemoryY = charPos.y;
+    playerMemoryX = charPos.x;
   }
 }

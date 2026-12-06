@@ -9,13 +9,15 @@ Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
 
-float playerMemory;
+float playerMemoryY;
+float playerMemoryX;
 float attackGen;
 float healthSidestep;
 
 //Timers
 int backGradientTimer = 0;
 float attackTimer;
+float damageTimer;
 
 //Pieces need to make the platforms Arrays
 float[] platformMemoryX;
@@ -26,6 +28,7 @@ boolean goLeft;
 boolean goRight;
 boolean jump;
 boolean attackOn;
+boolean damageCooldown;
 
 void setup() {
   size(500, 800);
@@ -69,6 +72,11 @@ void draw() {
     }
   }
   
+  //Damage cooldown trigger/counter
+  if (damageCooldown == true){
+    
+  }
+  
   
   //Boss class
   b.display();
@@ -88,7 +96,7 @@ void draw() {
   
   //Boss's attack rng picker
   attackTimer++;
-  println(attackTimer);
+  //println(attackTimer);
   if (attackTimer > 550){
     //Will randomly select from between two different attacks
     attackGen = random(0, 2);

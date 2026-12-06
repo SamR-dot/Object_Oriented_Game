@@ -36,16 +36,24 @@ class BossHand {
       if (punchTimer < 100) {
         rectMode(CENTER);
         fill(255, 255, 10);
-        rect(bosHanPos.x, playerMemory, 100, 150);
+        rect(bosHanPos.x, playerMemoryY, 100, 150);
         //This will remember the last location of the character when it strikes
-        locationChar = playerMemory;
+        locationChar = playerMemoryY;
       }
       //When the punch is ready
       if (punchTimer >= 100) {
         //Code here is assisted from a previous assignment (See TV Toy Prototype)
         while (motion > punch && punch > -300) {
           rect(bosHanPos.x +motion, locationChar, 100, 150);
-          motion = motion -3;
+          //Damage Hit detection
+          if (damageCooldown == false) {
+            if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
+              println("Hit ME");
+              playerHealth.remove(0);
+              damageCooldown = true;
+            }
+          }
+          motion = motion -1;
         }
         punch = punch -3;
         //Sets the hand back to it's neutral state
