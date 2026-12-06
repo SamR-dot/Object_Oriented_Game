@@ -25,6 +25,11 @@ class DeathScreen {
       for (int i = 0; i < p.length; i++) {
         p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
       }
+      //Boss can no longer fire off attacks instantly
+      attackTimer = 0;
+      //Player won't respawn with IFrames now
+      damageTimer = 0;
+      damageCooldown = false;
       //Gives control back to the player
       playerDead = false;
     }
