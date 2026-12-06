@@ -64,6 +64,19 @@ class Character {
       }
     }
     
+    //Teleports character back onto the screen if they fall too far down
+    if (charPos.y > 850){
+      charPos.y = 250;
+    }
+    
+    //Teleports character on either the left or right side depending on where they've strayed too far from
+    if (charPos.x > 420){
+      charPos.x = 0;
+    }
+    if (charPos.x < -20){
+      charPos.x = 400;
+    }
+    
     playerMemory = charPos.y;
   }
 }
