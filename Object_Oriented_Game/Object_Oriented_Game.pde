@@ -6,9 +6,11 @@ Boss b;
 BossHand bh;
 Character c;
 Platform[] p;
+PlayerHealth[] ph;
 
 float playerMemory;
 float attackGen;
+float healthSidestep;
 
 //Timers
 int backGradientTimer = 0;
@@ -25,11 +27,12 @@ boolean jump;
 boolean attackOn;
 
 void setup() {
-  size(400, 800);
+  size(500, 800);
   b = new Boss();
   bh = new BossHand(330, 100, 0, 0);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   p = new Platform[12];
+  ph = new PlayerHealth[4];
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
   //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
@@ -40,6 +43,11 @@ void setup() {
   //Inputs the locations for each platform
   for (int i = 0; i < p.length; i++) {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
+  }
+  //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
+  for (int i = 0; i < ph.length; i++){
+    ph[i] = new PlayerHealth(420 + healthSidestep, 30);
+    healthSidestep = healthSidestep + 20;
   }
 }
 
@@ -59,7 +67,8 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-
+  
+  
   //Boss class
   b.display();
 
@@ -90,6 +99,16 @@ void draw() {
       println("Better Luck Next Time");
       attackTimer=0;
     }
+  }
+  
+  
+  //PlayerHealth class
+  rectMode(CORNERS);
+  fill(50);
+  rect(400, 0, 500, 800);
+  //Displays all health pieces
+  for (int i = 0; i < ph.length; i++) {
+    ph[i].display();
   }
 }
 
