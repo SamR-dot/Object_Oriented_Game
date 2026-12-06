@@ -78,6 +78,7 @@ class Character {
       if (damageCooldown == false) {
         //damages character if they fall and the cooldown hasn't been triggered
         playerHealth.remove(0);
+        healthCount--;
         damageCooldown = true;
       }
     }

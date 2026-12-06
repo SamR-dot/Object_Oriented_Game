@@ -5,6 +5,7 @@ color skyline = color(165, 125, 255);
 Boss b;
 BossHand bh;
 Character c;
+DeathScreen ds;
 Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
@@ -13,6 +14,7 @@ float playerMemoryY;
 float playerMemoryX;
 float attackGen;
 float healthSidestep;
+int healthCount;
 
 //Timers
 int backGradientTimer = 0;
@@ -29,12 +31,14 @@ boolean goRight;
 boolean jump;
 boolean attackOn;
 boolean damageCooldown;
+boolean playerDead;
 
 void setup() {
   size(500, 800);
   b = new Boss();
   bh = new BossHand(330, 100, 0, 0);
   c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
+  ds = new DeathScreen();
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   platformMemoryX = new float[12];
@@ -52,10 +56,15 @@ void setup() {
   for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
     healthSidestep = healthSidestep + 20;
+    healthCount = i;
   }
 }
 
 void draw() {
+  if (playerDead == true){
+    ds.display();
+  }
+  ds.death();
   background(0);
   //For statement cause the background to become a dusk gradient
   rectMode(CORNERS);
@@ -149,6 +158,7 @@ void keyPressed() {
   if (key == 'o') {
     println("Hurts");
     playerHealth.remove(0);
+    healthCount--;
   }
 }
 

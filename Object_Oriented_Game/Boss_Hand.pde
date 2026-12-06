@@ -51,6 +51,7 @@ class BossHand {
             if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
               println("Hit ME");
               playerHealth.remove(0);
+              healthCount--;
               damageCooldown = true;
             }
           }
