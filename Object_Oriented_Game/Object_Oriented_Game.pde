@@ -49,7 +49,7 @@ void setup() {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
   }
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
-  for (int i = 0; i < 4; i++){
+  for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
     healthSidestep = healthSidestep + 20;
   }
@@ -71,13 +71,18 @@ void draw() {
       backGradientTimer = 0;
     }
   }
-  
+
   //Damage cooldown trigger/counter
-  if (damageCooldown == true){
-    
+  if (damageCooldown == true) {
+    damageTimer++;
+    if (damageTimer >= 100) {
+      //Resets the timer after it's been triggered
+      damageTimer = 0;
+      damageCooldown = false;
+    }
   }
-  
-  
+
+
   //Boss class
   b.display();
 
@@ -89,28 +94,28 @@ void draw() {
   for (int i = 0; i < p.length; i++) {
     p[i].display();
   }
-  
+
   //BossHand class
   bh.display();
   bh.attack();
-  
+
   //Boss's attack rng picker
   attackTimer++;
   //println(attackTimer);
-  if (attackTimer > 550){
+  if (attackTimer > 550) {
     //Will randomly select from between two different attacks
     attackGen = random(0, 2);
-    if (attackGen <= 1){
+    if (attackGen <= 1) {
       attackOn = true;
       attackTimer=0;
     }
-    if (attackGen > 1){
+    if (attackGen > 1) {
       println("Better Luck Next Time");
       attackTimer=0;
     }
   }
-  
-  
+
+
   //PlayerHealth class
   rectMode(CORNERS);
   fill(50);

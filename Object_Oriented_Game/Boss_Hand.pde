@@ -47,6 +47,7 @@ class BossHand {
           rect(bosHanPos.x +motion, locationChar, 100, 150);
           //Damage Hit detection
           if (damageCooldown == false) {
+            //The hitbox of the hand (It's alot)
             if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
               println("Hit ME");
               playerHealth.remove(0);

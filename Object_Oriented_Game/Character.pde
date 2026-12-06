@@ -27,6 +27,15 @@ class Character {
     //Creates character's body
     fill(255, 0, 0);
     rect(charPos.x, charPos.y, 30, 30);
+    //This is so we can tell when the charcater is on a damage cooldown
+    if (damageCooldown == true) {
+      //Gives character a little hat
+      fill(150);
+      ellipse(charPos.x, charPos.y -15, 25, 25);
+      //Creates character's body
+      fill(100);
+      rect(charPos.x, charPos.y, 30, 30);
+    }
   }
 
   void movement() {
@@ -64,15 +73,19 @@ class Character {
       }
     }
     //Teleports character back onto the screen if they fall too far down, damages them as well
-    if (charPos.y > 850){
+    if (charPos.y > 850) {
       charPos.y = 250;
-      playerHealth.remove(0);
+      if (damageCooldown == false) {
+        //damages character if they fall and the cooldown hasn't been triggered
+        playerHealth.remove(0);
+        damageCooldown = true;
+      }
     }
     //Teleports character on either the left or right side depending on where they've strayed too far from
-    if (charPos.x > 420){
+    if (charPos.x > 420) {
       charPos.x = 0;
     }
-    if (charPos.x < -20){
+    if (charPos.x < -20) {
       charPos.x = 400;
     }
     playerMemoryY = charPos.y;
