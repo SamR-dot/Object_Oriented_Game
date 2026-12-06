@@ -1,13 +1,41 @@
-class DeathScreen{
-  
-  void display(){
+class DeathScreen {
+
+  void display() {
     println("Your dead nerd");
+    //Creates a black screen with instruction on what to do next
+    rectMode(CORNERS);
+    fill(0);
+    rect(0, 0, width, height);
+    fill(255);
+    text("You've died! Press P to Respawn", width/2 -width/5, height/2);
+    //Pressing P will respawn the player and reset the game
+    if (key == 'p') {
+      println("Hurts");
+      for (int i = 0; i < 4; i++) {
+        playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
+        healthSidestep = healthSidestep + 20;
+        healthCount = i;
+      }
+      //Re-randomizes the platforms
+      for (int i = 0; i < p.length; i++) {
+        platformMemoryX[i] = random(50, 350);
+        platformMemoryY[i] = random(200, 800);
+      }
+      //Inputs the locations for each platform
+      for (int i = 0; i < p.length; i++) {
+        p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
+      }
+      //Gives control back to the player
+      playerDead = false;
+    }
   }
-  
-  void death(){
+
+  void death() {
     //Checks if player is dead
-    if (healthCount == -1){
+    if (healthCount == -1) {
       playerDead = true;
+      //need to reset the healthSidestep so the health doesn't spawn outside of the frame
+      healthSidestep = 0;
     }
   }
 }

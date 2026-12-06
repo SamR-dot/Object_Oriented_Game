@@ -61,77 +61,63 @@ void setup() {
 }
 
 void draw() {
-  if (playerDead == true){
+  if (playerDead == true) {
     ds.display();
-  }
-  ds.death();
-  background(0);
-  //For statement cause the background to become a dusk gradient
-  rectMode(CORNERS);
-  for (int i = 0; i < height; i = i + 100) {
-    fill(skyline);
-    noStroke();
-    rect(0, i, width, i+100); //Prints the rectangle
-    skyline = skyline - 25; //Changes the rectangles colour for each itteration
-    backGradientTimer++;
-    //The if statement is here so it can be reset back to it's point of origin (And so we don't get hit with a flashbang)
-    if (backGradientTimer == 8) {
-      skyline = color(165, 125, 255);
-      backGradientTimer = 0;
+  } else {
+    background(0);
+    //For statement cause the background to become a dusk gradient
+    rectMode(CORNERS);
+    for (int i = 0; i < height; i = i + 100) {
+      fill(skyline);
+      noStroke();
+      rect(0, i, width, i+100); //Prints the rectangle
+      skyline = skyline - 25; //Changes the rectangles colour for each itteration
+      backGradientTimer++;
+      //The if statement is here so it can be reset back to it's point of origin (And so we don't get hit with a flashbang)
+      if (backGradientTimer == 8) {
+        skyline = color(165, 125, 255);
+        backGradientTimer = 0;
+      }
     }
-  }
 
-  //Damage cooldown trigger/counter
-  if (damageCooldown == true) {
-    damageTimer++;
-    if (damageTimer >= 100) {
-      //Resets the timer after it's been triggered
-      damageTimer = 0;
-      damageCooldown = false;
+    //Damage cooldown trigger/counter
+    if (damageCooldown == true) {
+      damageTimer++;
+      if (damageTimer >= 100) {
+        //Resets the timer after it's been triggered
+        damageTimer = 0;
+        damageCooldown = false;
+      }
     }
-  }
 
 
-  //Boss class
-  b.display();
+    //Boss class
+    b.display();
+    b.attack();
 
-  //Character class
-  c.display(); //Creates a player character (See Character Class)
-  c.movement(); //Gives player character movement (See Character Class)
+    //Character class
+    c.display(); //Creates a player character (See Character Class)
+    c.movement(); //Gives player character movement (See Character Class)
 
-  //Platform class
-  for (int i = 0; i < p.length; i++) {
-    p[i].display();
-  }
-
-  //BossHand class
-  bh.display();
-  bh.attack();
-
-  //Boss's attack rng picker
-  attackTimer++;
-  //println(attackTimer);
-  if (attackTimer > 550) {
-    //Will randomly select from between two different attacks
-    attackGen = random(0, 2);
-    if (attackGen <= 1) {
-      attackOn = true;
-      attackTimer=0;
+    //Platform class
+    for (int i = 0; i < p.length; i++) {
+      p[i].display();
     }
-    if (attackGen > 1) {
-      println("Better Luck Next Time");
-      attackTimer=0;
+
+    //BossHand class
+    bh.display();
+    bh.attack();
+
+    //PlayerHealth class
+    rectMode(CORNERS);
+    fill(50);
+    rect(400, 0, 500, 800);
+    //Displays all health pieces
+    for (PlayerHealth ph : playerHealth) {
+      ph.display();
     }
-  }
-
-
-  //PlayerHealth class
-  rectMode(CORNERS);
-  fill(50);
-  rect(400, 0, 500, 800);
-  //Displays all health pieces
-  for (PlayerHealth ph : playerHealth) {
-    ph.display();
+    //Checking for players death
+    ds.death();
   }
 }
 
