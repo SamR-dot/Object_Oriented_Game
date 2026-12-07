@@ -1,8 +1,8 @@
 class BossHand {
 
-  float motion;
+  int motion;
   float locationChar;
-  float punch;
+  int speed;
   int punchTimer;
 
   PVector bosHanPos;
@@ -11,7 +11,7 @@ class BossHand {
   BossHand(float tempXP, float tempYP, float tempXV, float tempYV) {
     bosHanPos = new PVector(tempXP, tempYP);
     bosHanVelo = new PVector(tempXV, tempYV);
-    punch = 100;
+    speed = 100;
     motion = 0;
   }
 
@@ -22,7 +22,7 @@ class BossHand {
       fill(255, 255, 10);
       rect(bosHanPos.x, bosHanPos.y, 50, 75);
       punchTimer = 0;
-      punch = 100;
+      speed = 100;
       motion = 0;
     }
   }
@@ -43,7 +43,7 @@ class BossHand {
       //When the punch is ready
       if (punchTimer >= 100) {
         //Code here is assisted from a previous assignment (See TV Toy Prototype)
-        while (motion > punch && punch > -300) {
+        while (motion > speed && speed > -300) {
           rect(bosHanPos.x +motion, locationChar, 100, 150);
           //Damage Hit detection
           if (damageCooldown == false) {
@@ -57,9 +57,9 @@ class BossHand {
           }
           motion = motion -1;
         }
-        punch = punch -3;
+        speed = speed -3;
         //Sets the hand back to it's neutral state
-        if (punch <= -300) {
+        if (speed <= -300) {
           println("Punched");
           attackHandOn = false;
         }

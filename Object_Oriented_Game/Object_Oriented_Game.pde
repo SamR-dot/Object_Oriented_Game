@@ -3,7 +3,7 @@ color skyline = color(165, 125, 255);
 
 //Class section
 Boss b;
-BossBomb bb;
+ArrayList<BossBomb> bossBomb;
 BossHand bh;
 Character c;
 DeathScreen ds;
@@ -38,14 +38,18 @@ boolean playerDead;
 void setup() {
   size(500, 800);
   b = new Boss();
-  bb = new BossBomb(0, 0, 0, 0, 0, 0);
+  bossBomb = new ArrayList<BossBomb>();
   bh = new BossHand(330, 100, 0, 0);
-  c = new Character(200, 500, 2, 0, 0, 0, 0.2, 0);
   ds = new DeathScreen();
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
+  //Initialize bombs
+  for (int i = 0; i < 12; i++) {
+    bossBomb.add(new BossBomb(random(10, 390), random(10, 175), random(6, 10)));
+  }
+
   //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
   for (int i = 0; i < p.length; i++) {
     platformMemoryX[i] = random(50, 350);
@@ -55,6 +59,8 @@ void setup() {
   for (int i = 0; i < p.length; i++) {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
   }
+  //Player will always spawn on a platform
+  c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
   for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
@@ -106,11 +112,13 @@ void draw() {
     for (int i = 0; i < p.length; i++) {
       p[i].display();
     }
-    
+
     //BossBomb class
-    bb.handDisplay();
-    bb.bombObject();
-    
+    for (BossBomb bb : bossBomb) {
+      bb.handDisplay();
+      bb.bombObject();
+    }
+
     //BossHand class
     bh.display();
     bh.attack();

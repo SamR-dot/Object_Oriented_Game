@@ -15,10 +15,12 @@ class Boss{
       attackGen = random(0, 2);
       if (attackGen <= 1) {
         attackHandOn = true;
+        println("Haymaker");
         attackTimer=0;
       }
       if (attackGen > 1) {
         attackBombOn = true;
+        println("Bombs Away");
         attackTimer=0;
       }
     }

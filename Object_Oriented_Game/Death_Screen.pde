@@ -25,6 +25,8 @@ class DeathScreen {
       for (int i = 0; i < p.length; i++) {
         p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
       }
+      //When respawning player will always start on a platform
+      c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
       //Boss can no longer fire off attacks instantly
       attackTimer = 0;
       //Player won't respawn with IFrames now
