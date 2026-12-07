@@ -11,6 +11,7 @@ DeathScreen ds;
 Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
+WinScreen ws;
 
 float playerMemoryY;
 float playerMemoryX;
@@ -46,6 +47,7 @@ void setup() {
   ds = new DeathScreen();
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
+  ws = new WinScreen();
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
   //Initialize bombs
@@ -75,7 +77,11 @@ void setup() {
 void draw() {
   if (playerDead == true) {
     ds.display();
-  } else {
+    bheal.spinTheValve();
+  } else if (bossDead == true){
+    ws.display();
+    bheal.spinTheValve();
+  }else{
     background(0);
     //For statement cause the background to become a dusk gradient
     rectMode(CORNERS);

@@ -35,11 +35,12 @@ class BossHealth {
       fill(255, 60, 140);
       quad(420, map(noise(perlinFast), 0, 1, 110, 120) + frontValve, 480, map(noise(perlinUltra), 0, 1, 110, 120) + frontValve, 480, 780, 420, 780);
     }
-    if (bossDead == false && frontValve >=670){
-      frontValve = 0;
-      midValve = 0;
-      backValve = 0;
-    }
+  }
+
+  void spinTheValve() {
+    frontValve = 0;
+    midValve = 0;
+    backValve = 0;
   }
 
   void damage() {
