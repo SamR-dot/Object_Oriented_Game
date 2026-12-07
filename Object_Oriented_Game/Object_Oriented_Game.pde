@@ -35,6 +35,7 @@ boolean attackHandOn;
 boolean attackBombOn;
 boolean damageCooldown;
 boolean playerDead;
+boolean bossDead;
 
 void setup() {
   size(500, 800);
@@ -155,6 +156,11 @@ void keyPressed() {
   //If spacebar is pressed, character will jump
   if (key == ' ') {
     jump = true;
+  }
+  //Temp button to check if boss hand attack works
+  if (key == 'w') {
+    println("Pain to You");
+    bheal.damage();
   }
   //Temp button to check if boss hand attack works
   if (key == 'k') {

@@ -27,6 +27,9 @@ class DeathScreen {
       }
       //When respawning player will always start on a platform
       c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
+      //Sets boss back to alive
+      bossDead = false;
+      
       //Boss can no longer fire off attacks instantly
       attackTimer = 0;
       attackBombOn = false;
