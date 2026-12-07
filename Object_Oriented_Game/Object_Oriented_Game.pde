@@ -60,7 +60,7 @@ void setup() {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
   }
   //Player will always spawn on a platform
-  c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
+  c = new Character(platformMemoryX[0], platformMemoryY[0], 3, 0, 0, 0, 0.2, 0);
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
   for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));

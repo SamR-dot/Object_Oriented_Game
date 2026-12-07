@@ -63,7 +63,7 @@ class Character {
     //Kills gravity
     for (int i = 0; i < p.length; i++) {
       //platformMemory is stored from the main file and makes it so that the character can have collison with all platforms
-      if (charPos.y >= platformMemoryY[i] -20 && charPos.y <= platformMemoryY[i] +20 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
+      if (charPos.y >= platformMemoryY[i] -20 && charPos.y <= platformMemoryY[i] +10 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
         charVelo.y = 0;
         //Teleports character to the top of the platform so their actually on it
         charPos.y = platformMemoryY[i] -20;

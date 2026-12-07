@@ -29,6 +29,8 @@ class DeathScreen {
       c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
       //Boss can no longer fire off attacks instantly
       attackTimer = 0;
+      attackBombOn = false;
+      attackHandOn = false;
       //Player won't respawn with IFrames now
       damageTimer = 0;
       damageCooldown = false;

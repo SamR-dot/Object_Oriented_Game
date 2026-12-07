@@ -2,6 +2,9 @@ class BossBomb {
   
   int motion;
   float speed;
+  boolean explode;
+  float locationCharX;
+  float locationCharY;
   
   PVector bombPos;
   float bombAccel;
@@ -23,24 +26,35 @@ class BossBomb {
     if (attackBombOn == false){
       motion = 0;
       speed = 0;
+      explode = false;
       bombPos.x = random(10, 390);
       bombPos.y = random(10, 175);
     }
-    
+     
     if (attackBombOn == true) {
       //Code here is assisted from a previous assignment (See TV Toy Prototype)
       //Will fall until it reaches the bottom
       while (motion < speed && speed < height + 600) {
-        ellipse(bombPos.x, bombPos.y + motion, 20, 20);
+        //If a bomb has exploded, it will sit in the air, otherwise it is consitered active
+        if (explode == true) {
+          fill(100, 0, 0);
+          ellipse(locationCharX, locationCharY, 40, 40);
+        }else{
+          ellipse(bombPos.x, bombPos.y + motion, 20, 20);
+        }
         //Damage Hit detection
         if (damageCooldown == false) {
           //The hitbox of the hand (It's alot)
-          //if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
-           // println("Hit ME");
-          //  playerHealth.remove(0);
-          //  healthCount--;
-          //  damageCooldown = true;
-         // }
+          if (bombPos.x +20 >= playerMemoryX && bombPos.x -20 <= playerMemoryX && bombPos.y +motion +20 >= playerMemoryY && bombPos.y +motion -20 <= playerMemoryY) {
+            println("Bombed ME");
+            //Trigger the bomb to explode and hang out for a sec
+            explode = true;
+            locationCharX = playerMemoryX;
+            locationCharY = playerMemoryY;
+            playerHealth.remove(0);
+            healthCount--;
+            damageCooldown = true;
+          }
         }
         motion = motion +1;
       }
