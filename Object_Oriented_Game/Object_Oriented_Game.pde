@@ -5,6 +5,7 @@ color skyline = color(165, 125, 255);
 Boss b;
 ArrayList<BossBomb> bossBomb;
 BossHand bh;
+BossHealth bheal;
 Character c;
 DeathScreen ds;
 Platform[] p;
@@ -40,6 +41,7 @@ void setup() {
   b = new Boss();
   bossBomb = new ArrayList<BossBomb>();
   bh = new BossHand(330, 100, 0, 0);
+  bheal = new BossHealth();
   ds = new DeathScreen();
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
@@ -131,6 +133,10 @@ void draw() {
     for (PlayerHealth ph : playerHealth) {
       ph.display();
     }
+    
+    //Boss Healthbar class
+    bheal.display();
+    
     //Checking for players death
     ds.death();
   }
