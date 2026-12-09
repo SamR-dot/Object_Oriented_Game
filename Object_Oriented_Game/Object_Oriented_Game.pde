@@ -8,7 +8,7 @@ BossHand bh;
 BossHealth bheal;
 Character c;
 DeathScreen ds;
-Harpoon h;
+Harpoon[] h;
 Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
@@ -19,6 +19,7 @@ float playerMemoryX;
 float attackGen;
 float healthSidestep;
 int healthCount;
+int platformHarpoonCount = 3;
 
 //Timers
 int backGradientTimer = 0;
@@ -46,7 +47,7 @@ void setup() {
   bh = new BossHand(330, 100, 0, 0);
   bheal = new BossHealth();
   ds = new DeathScreen();
-  h = new Harpoon();
+  h = new Harpoon[3];
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   ws = new WinScreen();
@@ -65,6 +66,11 @@ void setup() {
   //Inputs the locations for each platform
   for (int i = 0; i < p.length; i++) {
     p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
+  }
+  //Inputs the locations for each harpoon
+  for (int i = 0; i < h.length; i++) {
+    h[i] = new Harpoon(platformMemoryX[platformHarpoonCount], platformMemoryY[platformHarpoonCount]);
+    platformHarpoonCount = platformHarpoonCount + 3;
   }
   //Player will always spawn on a platform
   c = new Character(platformMemoryX[0], platformMemoryY[0], 3, 0, 0, 0, 0.2, 0);
@@ -116,7 +122,9 @@ void draw() {
     b.attack();
    
     //Harpoon class
-    h.display();
+    for (int i = 0; i < h.length; i++) {
+      h[i].display();
+    }
 
     //Character class
     c.display(); //Creates a player character (See Character Class)

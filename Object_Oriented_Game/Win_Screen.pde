@@ -10,6 +10,7 @@ class WinScreen {
     //Pressing P will respawn the player and reset the game
     if (key == 'p') {
       println("YIPPEE");
+      platformHarpoonCount =3;
       //If the player has leftover health, this will remove them based on how much you had at the time
       //Originally this was a bunch of if statements, until I remembered that while loops were a thing
       while (healthCount >= 0){
@@ -30,6 +31,11 @@ class WinScreen {
       //Inputs the locations for each platform
       for (int i = 0; i < p.length; i++) {
         p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
+      }
+      //Inputs the locations for each harpoon
+      for (int i = 0; i < h.length; i++) {
+        h[i] = new Harpoon(platformMemoryX[platformHarpoonCount], platformMemoryY[platformHarpoonCount]);
+        platformHarpoonCount = platformHarpoonCount + 3;
       }
       //When respawning player will always start on a platform
       c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);

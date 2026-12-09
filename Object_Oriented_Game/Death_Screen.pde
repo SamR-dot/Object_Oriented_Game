@@ -11,6 +11,7 @@ class DeathScreen {
     //Pressing P will respawn the player and reset the game
     if (key == 'p') {
       println("Hurts");
+      platformHarpoonCount = 3;
       for (int i = 0; i < 4; i++) {
         playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
         healthSidestep = healthSidestep + 20;
@@ -25,11 +26,16 @@ class DeathScreen {
       for (int i = 0; i < p.length; i++) {
         p[i] = new Platform(platformMemoryX[i], platformMemoryY[i]);
       }
+      //Inputs the locations for each harpoon
+      for (int i = 0; i < h.length; i++) {
+        h[i] = new Harpoon(platformMemoryX[platformHarpoonCount], platformMemoryY[platformHarpoonCount]);
+        platformHarpoonCount = platformHarpoonCount + 3;
+      }
       //When respawning player will always start on a platform
       c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
       //Sets boss back to alive
       bossDead = false;
-      
+
       //Boss can no longer fire off attacks instantly
       attackTimer = 0;
       attackBombOn = false;
