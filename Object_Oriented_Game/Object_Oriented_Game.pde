@@ -20,11 +20,13 @@ float attackGen;
 float healthSidestep;
 int healthCount;
 int platformHarpoonCount = 3;
+int harpoonCheck;
 
 //Timers
 int backGradientTimer = 0;
 float attackTimer;
 float damageTimer;
+float harpoonTimer = 300;
 
 //Pieces need to make the platforms Arrays
 float[] platformMemoryX;
@@ -39,6 +41,8 @@ boolean attackBombOn;
 boolean damageCooldown;
 boolean playerDead;
 boolean bossDead;
+boolean isOnHarpoon;
+boolean fireHarpoon = true;
 
 void setup() {
   size(500, 800);
@@ -124,6 +128,7 @@ void draw() {
     //Harpoon class
     for (int i = 0; i < h.length; i++) {
       h[i].display();
+      h[harpoonCheck].cooldown();
     }
 
     //Character class
@@ -177,9 +182,11 @@ void keyPressed() {
     jump = true;
   }
   //Temp button to check if boss hand attack works
-  if (key == 'w') {
+  if (key == 'w' && harpoonTimer >= 300 && isOnHarpoon == true) {
     println("Pain to You");
     bheal.damage();
+    harpoonTimer = 0;
+    fireHarpoon = false;
   }
   //Temp button to check if boss hand attack works
   if (key == 'k') {

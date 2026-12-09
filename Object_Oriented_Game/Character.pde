@@ -39,6 +39,8 @@ class Character {
   }
 
   void movement() {
+    //When not on harpoon, it will register that
+    isOnHarpoon = false;
 
     //Changes characters position to the left
     if (goLeft == true) {
@@ -58,6 +60,7 @@ class Character {
 
     //Gravity
     charAccel.y = charGravity + charBoost;
+    println(charVelo.y);
     charVelo.y = charVelo.y + charAccel.y;
     charPos.y = charPos.y + charVelo.y;
     //Kills gravity
@@ -68,6 +71,21 @@ class Character {
         //Teleports character to the top of the platform so their actually on it
         charPos.y = platformMemoryY[i] -20;
         charGravity = 0;
+        //Checks if it's on the harpoon
+        if (i == 3 || i == 6 || i == 9) {
+          if (i == 3) {
+            harpoonCheck = 0;
+          }
+          if (i == 6) {
+            harpoonCheck = 1;
+          }
+          if (i == 9) {
+            harpoonCheck = 2;
+          }
+          if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -15 && charPos.x <= platformMemoryX[i] +15) {
+            isOnHarpoon = true;
+          }
+        }
       } else {
         charGravity = gravityCheckpoint;
       }
