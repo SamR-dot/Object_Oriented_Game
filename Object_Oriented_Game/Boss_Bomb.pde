@@ -1,11 +1,11 @@
 class BossBomb {
-  
+
   int motion;
   float speed;
   boolean explode;
   float locationCharX;
   float locationCharY;
-  
+
   PVector bombPos;
   float bombAccel;
 
@@ -23,14 +23,14 @@ class BossBomb {
 
   void bombObject() {
     //Checks if attack is being called
-    if (attackBombOn == false){
+    if (attackBombOn == false) {
       motion = 0;
       speed = 0;
       explode = false;
       bombPos.x = random(10, 390);
       bombPos.y = random(10, 175);
     }
-     
+
     if (attackBombOn == true) {
       //Code here is assisted from a previous assignment (See TV Toy Prototype)
       //Will fall until it reaches the bottom
@@ -39,7 +39,7 @@ class BossBomb {
         if (explode == true) {
           fill(100, 0, 0);
           ellipse(locationCharX, locationCharY, 40, 40);
-        }else{
+        } else {
           ellipse(bombPos.x, bombPos.y + motion, 20, 20);
         }
         //Damage Hit detection

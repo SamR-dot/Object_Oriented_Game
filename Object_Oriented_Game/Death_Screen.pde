@@ -12,7 +12,7 @@ class DeathScreen {
     if (key == 'p') {
       println("Hurts");
       platformHarpoonCount = 3;
-      platformJumpPadCount = 3;
+      platformJumpPadCount = 2;
       for (int i = 0; i < 4; i++) {
         playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
         healthSidestep = healthSidestep + 20;

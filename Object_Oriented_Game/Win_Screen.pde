@@ -11,7 +11,7 @@ class WinScreen {
     if (key == 'p') {
       println("YIPPEE");
       platformHarpoonCount =3;
-      platformJumpPadCount =3;
+      platformJumpPadCount =2;
       //If the player has leftover health, this will remove them based on how much you had at the time
       //Originally this was a bunch of if statements, until I remembered that while loops were a thing
       while (healthCount >= 0) {

@@ -101,10 +101,10 @@ void draw() {
   if (playerDead == true) {
     ds.display();
     bheal.spinTheValve();
-  } else if (bossDead == true){
+  } else if (bossDead == true) {
     ws.display();
     bheal.spinTheValve();
-  }else{
+  } else {
     background(0);
     //For statement cause the background to become a dusk gradient
     rectMode(CORNERS);
@@ -135,13 +135,13 @@ void draw() {
     //Boss class
     b.display();
     b.attack();
-   
+
     //Harpoon class
     for (int i = 0; i < h.length; i++) {
       h[i].display();
       h[harpoonCheck].cooldown();
     }
-    
+
     //JumpPad class
     for (int i = 0; i < jp.length; i++) {
       jp[i].display();
@@ -174,10 +174,10 @@ void draw() {
     for (PlayerHealth ph : playerHealth) {
       ph.display();
     }
-    
+
     //Boss Healthbar class
     bheal.display();
-    
+
     //Checking for players death
     ds.death();
     println(jumpTimer);

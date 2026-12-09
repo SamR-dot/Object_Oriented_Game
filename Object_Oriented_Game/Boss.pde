@@ -1,12 +1,12 @@
-class Boss{
-  
-  void display(){
+class Boss {
+
+  void display() {
     rectMode(CORNERS);
     fill(0, 200, 210);
     rect(15, 15, 385, 175);
   }
-  
-  void attack(){
+
+  void attack() {
     //Boss's attack rng picker
     attackTimer++;
     //println(attackTimer);
@@ -25,5 +25,4 @@ class Boss{
       }
     }
   }
-  
 }
