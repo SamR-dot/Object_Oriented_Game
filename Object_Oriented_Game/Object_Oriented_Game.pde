@@ -57,7 +57,7 @@ void setup() {
   bheal = new BossHealth();
   ds = new DeathScreen();
   h = new Harpoon[3];
-  jp = new JumpPad[2];
+  jp = new JumpPad[3];
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   ws = new WinScreen();

@@ -6,7 +6,7 @@ class Character {
   float charGravity;
   float gravityCheckpoint;
   float charBoost;
-
+  boolean padBoosted;
 
 
   Character(float tempXP, float tempYP, float tempXV, float tempYV, float tempXA, float tempYA, float tempG, float tempB) {
@@ -50,8 +50,15 @@ class Character {
     if (goRight == true) {
       charPos.x = charPos.x + charVelo.x;
     }
-    //Causes player to jump
-    if (jump == true) {
+    //Checks how high the player has jumped or if they are falling; if either are true the player can't jump again
+    if (padBoosted == true) {
+      //launches the player into the sky
+      println("Boing");
+      charBoost = -10;
+      charGravity = gravityCheckpoint;
+      padBoosted = false;
+    } else if (jump == true) {
+      //Causes player to jump a normal amount
       charBoost = -1.3;
       charGravity = gravityCheckpoint;
       //Checks how high the player has jumped or if they are falling; if either are true the player can't jump again
@@ -81,6 +88,7 @@ class Character {
         charGravity = 0;
         //Counts until your able to jump again (only about 5 frames)
         jumpTimer++;
+
         //Checks if it's on the harpoon
         if (i == 3 || i == 6 || i == 9) {
           if (i == 3) {
@@ -94,6 +102,12 @@ class Character {
           }
           if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -15 && charPos.x <= platformMemoryX[i] +15) {
             isOnHarpoon = true;
+          }
+        }
+        //Checks if player is on a jump pad
+        if (i == 2 || i == 5 || i == 8) {
+          if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -25 && charPos.x <= platformMemoryX[i] +25) {
+            padBoosted = true;
           }
         }
       } else {
