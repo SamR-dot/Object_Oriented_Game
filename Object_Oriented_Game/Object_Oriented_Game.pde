@@ -27,6 +27,8 @@ int backGradientTimer = 0;
 float attackTimer;
 float damageTimer;
 float harpoonTimer = 300;
+float jumpTimer = 5;
+float wolfTimer;
 
 //Pieces need to make the platforms Arrays
 float[] platformMemoryX;
@@ -43,6 +45,7 @@ boolean playerDead;
 boolean bossDead;
 boolean isOnHarpoon;
 boolean fireHarpoon = true;
+boolean falling;
 
 void setup() {
   size(500, 800);
@@ -164,6 +167,7 @@ void draw() {
     
     //Checking for players death
     ds.death();
+    println(jumpTimer);
   }
 }
 
@@ -178,7 +182,7 @@ void keyPressed() {
     goRight = true;
   }
   //If spacebar is pressed, character will jump
-  if (key == ' ') {
+  if (key == ' ' && jumpTimer >= 5) {
     jump = true;
   }
   //Temp button to check if boss hand attack works

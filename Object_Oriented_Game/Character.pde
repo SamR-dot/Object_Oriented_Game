@@ -50,27 +50,37 @@ class Character {
     if (goRight == true) {
       charPos.x = charPos.x + charVelo.x;
     }
-    //Causes player to jump (Can be held down which causes issues; add a timer maybe)
+    //Causes player to jump
     if (jump == true) {
       charBoost = -1.3;
       charGravity = gravityCheckpoint;
+      //Checks how high the player has jumped or if they are falling; if either are true the player can't jump again
+      if (charVelo.y <= -5 || falling == true) {
+        jump = false;
+        jumpTimer = 0;
+      }
     } else {
+      //So the player doesn't fly off into space
       charBoost = 0;
     }
 
     //Gravity
     charAccel.y = charGravity + charBoost;
-    println(charVelo.y);
     charVelo.y = charVelo.y + charAccel.y;
     charPos.y = charPos.y + charVelo.y;
     //Kills gravity
     for (int i = 0; i < p.length; i++) {
       //platformMemory is stored from the main file and makes it so that the character can have collison with all platforms
       if (charPos.y >= platformMemoryY[i] -20 && charPos.y <= platformMemoryY[i] +10 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
+        falling = false;
+        //Resets the wolfTime if the player is on a platform
+        wolfTimer = 0;
         charVelo.y = 0;
         //Teleports character to the top of the platform so their actually on it
         charPos.y = platformMemoryY[i] -20;
         charGravity = 0;
+        //Counts until your able to jump again (only about 5 frames)
+        jumpTimer++;
         //Checks if it's on the harpoon
         if (i == 3 || i == 6 || i == 9) {
           if (i == 3) {
@@ -88,6 +98,11 @@ class Character {
         }
       } else {
         charGravity = gravityCheckpoint;
+        //Starts the counter until you can no longer jump mid air
+        wolfTimer++;
+        if (wolfTimer >= 100) {
+          falling = true;
+        }
       }
     }
     //Teleports character back onto the screen if they fall too far down, damages them as well
