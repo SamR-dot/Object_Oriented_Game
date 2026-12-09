@@ -9,6 +9,7 @@ BossHealth bheal;
 Character c;
 DeathScreen ds;
 Harpoon[] h;
+JumpPad[] jp;
 Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
@@ -21,6 +22,7 @@ float healthSidestep;
 int healthCount;
 int platformHarpoonCount = 3;
 int harpoonCheck;
+int platformJumpPadCount = 2;
 
 //Timers
 int backGradientTimer = 0;
@@ -55,6 +57,7 @@ void setup() {
   bheal = new BossHealth();
   ds = new DeathScreen();
   h = new Harpoon[3];
+  jp = new JumpPad[2];
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   ws = new WinScreen();
@@ -78,6 +81,11 @@ void setup() {
   for (int i = 0; i < h.length; i++) {
     h[i] = new Harpoon(platformMemoryX[platformHarpoonCount], platformMemoryY[platformHarpoonCount]);
     platformHarpoonCount = platformHarpoonCount + 3;
+  }
+  //Inputs the locations for each jump pad
+  for (int i = 0; i < jp.length; i++) {
+    jp[i] = new JumpPad(platformMemoryX[platformJumpPadCount], platformMemoryY[platformJumpPadCount]);
+    platformJumpPadCount = platformJumpPadCount + 3;
   }
   //Player will always spawn on a platform
   c = new Character(platformMemoryX[0], platformMemoryY[0], 3, 0, 0, 0, 0.2, 0);
@@ -132,6 +140,11 @@ void draw() {
     for (int i = 0; i < h.length; i++) {
       h[i].display();
       h[harpoonCheck].cooldown();
+    }
+    
+    //JumpPad class
+    for (int i = 0; i < jp.length; i++) {
+      jp[i].display();
     }
 
     //Character class
