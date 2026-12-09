@@ -8,6 +8,7 @@ BossHand bh;
 BossHealth bheal;
 Character c;
 DeathScreen ds;
+Harpoon h;
 Platform[] p;
 //Player Health has been changed from an array to an array list because it allows the objects to be removed easier
 ArrayList<PlayerHealth> playerHealth;
@@ -45,6 +46,7 @@ void setup() {
   bh = new BossHand(330, 100, 0, 0);
   bheal = new BossHealth();
   ds = new DeathScreen();
+  h = new Harpoon();
   p = new Platform[12];
   playerHealth = new ArrayList<PlayerHealth>();
   ws = new WinScreen();
@@ -112,6 +114,9 @@ void draw() {
     //Boss class
     b.display();
     b.attack();
+   
+    //Harpoon class
+    h.display();
 
     //Character class
     c.display(); //Creates a player character (See Character Class)
