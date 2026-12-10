@@ -31,7 +31,6 @@ class BossBomb {
     }
 
     if (attackBombOn == true) {
-      //Code here is assisted from a previous assignment (See TV Toy Prototype)
       //Will fall until it reaches the bottom
       while (motion < speed && speed < height + 600) {
         //If a bomb has exploded, it will sit in the air, otherwise it is consitered active

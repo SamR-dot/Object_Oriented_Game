@@ -78,7 +78,7 @@ boolean fireHarpoon = true;
 boolean falling;
 
 void setup() {
-  size(500, 800);
+  size(500, 500);
   //Class/array setups
   b = new Boss();
   bossBomb = new ArrayList<BossBomb>();
@@ -120,7 +120,7 @@ void setup() {
   //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
   for (int i = 0; i < p.length; i++) {
     platformMemoryX[i] = random(50, 350);
-    platformMemoryY[i] = random(250, 800);
+    platformMemoryY[i] = random(250, 500);
   }
   //Inputs the locations for each platform
   for (int i = 0; i < p.length; i++) {
@@ -166,7 +166,7 @@ void draw() {
       skyline = skyline - 25; //Changes the rectangles colour for each itteration
       backGradientTimer++;
       //The if statement is here so it can be reset back to it's point of origin (And so we don't get hit with a flashbang)
-      if (backGradientTimer == 8) {
+      if (backGradientTimer == 5) {
         skyline = color(165, 125, 255);
         backGradientTimer = 0;
       }

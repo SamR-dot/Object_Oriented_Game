@@ -27,7 +27,7 @@ class WinScreen {
       //Re-randomizes the platforms
       for (int i = 0; i < p.length; i++) {
         platformMemoryX[i] = random(50, 350);
-        platformMemoryY[i] = random(200, 800);
+        platformMemoryY[i] = random(200, 500);
       }
       //Inputs the locations for each platform
       for (int i = 0; i < p.length; i++) {
