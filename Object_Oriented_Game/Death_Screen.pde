@@ -15,7 +15,7 @@ class DeathScreen {
       platformJumpPadCount = 2;
       for (int i = 0; i < 4; i++) {
         playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
-        healthSidestep = healthSidestep + 20;
+        healthSidestep = healthSidestep + 22;
         healthCount = i;
       }
       //Re-randomizes the platforms

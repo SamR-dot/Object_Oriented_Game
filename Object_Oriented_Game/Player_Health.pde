@@ -8,9 +8,10 @@ class PlayerHealth{
   
   void display(){
     //Displays the health of player
-    rectMode(CENTER);
+    imageMode(CENTER);
     fill(25, 160, 15);
-    rect(plaHealPos.x, plaHealPos.y, 15, 15);
+    //rect(plaHealPos.x, plaHealPos.y, 15, 15);
+    image(playerHeart, plaHealPos.x, plaHealPos.y, 25, 25);
   }
   
 }

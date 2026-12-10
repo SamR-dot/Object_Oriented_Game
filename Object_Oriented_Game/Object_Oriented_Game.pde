@@ -15,13 +15,27 @@ Platform[] p;
 ArrayList<PlayerHealth> playerHealth;
 WinScreen ws;
 
+//PImages so I can remeber them
+PImage playerHeart;
+
+//Remebers where the player is so other classes can reference it
 float playerMemoryY;
 float playerMemoryX;
+
+//How the boss is able to choose what attack is used
 float attackGen;
+
+//Moves hearts over to the side so they don't overlap
 float healthSidestep;
+
+//Remembers how much health the player has so it can trigger death conditions
 int healthCount;
+
+//Base for what platforms the harpoons will spawn on: 3, 6, 9
 int platformHarpoonCount = 3;
 int harpoonCheck;
+
+//Base for what platforms the jump pads will spawn on: 2, 5, 8
 int platformJumpPadCount = 2;
 
 //Timers
@@ -63,6 +77,10 @@ void setup() {
   ws = new WinScreen();
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
+  
+  //PImage Initializing
+  playerHeart = loadImage("PlayerHeart.png");
+  
   //Initialize bombs
   for (int i = 0; i < 12; i++) {
     bossBomb.add(new BossBomb(random(10, 390), random(10, 175), random(6, 10)));
@@ -92,7 +110,7 @@ void setup() {
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
   for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
-    healthSidestep = healthSidestep + 20;
+    healthSidestep = healthSidestep + 22;
     healthCount = i;
   }
 }
