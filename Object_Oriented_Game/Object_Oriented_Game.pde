@@ -1,5 +1,6 @@
 //Welcome to the colour palet section, everything WILL be consistent
 color skyline = color(165, 125, 255);
+color clouds = color(225, 220, 210);
 
 //Class section
 Boss b;
@@ -24,6 +25,7 @@ PImage openHandL;
 PImage openHandR;
 PImage fist;
 PImage[] harpoonShot;
+PImage[] pump;
 
 //Remebers where the player is so other classes can reference it
 float playerMemoryY;
@@ -96,9 +98,13 @@ void setup() {
   fist = loadImage("Fist.png");
 
   harpoonShot = new PImage[2];
+  pump = new PImage[4];
 
   for (int i = 0; i < harpoonShot.length; i++) {
     harpoonShot[i] = loadImage("Harpoon" + (i + 1) + ".png");
+  }
+  for (int i = 0; i < pump.length; i++) {
+    pump[i] = loadImage("Pump" + (i + 1) + ".png");
   }
 
   //Initialize bombs
@@ -126,7 +132,7 @@ void setup() {
     platformJumpPadCount = platformJumpPadCount + 3;
   }
   //Player will always spawn on a platform
-  c = new Character(platformMemoryX[0], platformMemoryY[0], 3, 0, 0, 0, 0.2, 0);
+  c = new Character(platformMemoryX[0], platformMemoryY[0] -25, 3, 0, 0, 0, 0.2, 0);
   //Initialize the health for player, and moves them over a bit so they don't overlap via healthSidestep
   for (int i = 0; i < 4; i++) {
     playerHealth.add(new PlayerHealth(420 + healthSidestep, 30));
@@ -136,9 +142,11 @@ void setup() {
 }
 
 void draw() {
+  //Checks if the player is dead
   if (playerDead == true) {
     ds.display();
     bheal.spinTheValve();
+    //Checks if the player has killed the boss
   } else if (bossDead == true) {
     ws.display();
     bheal.spinTheValve();
@@ -168,7 +176,6 @@ void draw() {
         damageCooldown = false;
       }
     }
-
 
     //Boss class
     b.display();

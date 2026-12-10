@@ -7,6 +7,7 @@ class Character {
   float gravityCheckpoint;
   float charBoost;
   boolean padBoosted;
+  int pumpState;
 
 
   Character(float tempXP, float tempYP, float tempXV, float tempYV, float tempXA, float tempYA, float tempG, float tempB) {
@@ -20,21 +21,25 @@ class Character {
   }
 
   void display() {
-    rectMode(CENTER);
-    //Gives character a little hat
-    fill(0, 255, 0);
-    ellipse(charPos.x, charPos.y -15, 25, 25);
-    //Creates character's body
-    fill(255, 0, 0);
-    rect(charPos.x, charPos.y, 30, 30);
-    //This is so we can tell when the charcater is on a damage cooldown
+    imageMode(CENTER);
+    //Creates the character
+    image(pump[pumpState], charPos.x, charPos.y, 40, 40);
+    //Checks if the player is in a damaged state
     if (damageCooldown == true) {
-      //Gives character a little hat
-      fill(150);
-      ellipse(charPos.x, charPos.y -15, 25, 25);
-      //Creates character's body
-      fill(100);
-      rect(charPos.x, charPos.y, 30, 30);
+      if (goLeft == true) {
+        pumpState = 2;
+      }
+      if (goRight == true) {
+        pumpState = 3;
+      }
+      //If not damaged, will print in normal colour
+    } else {
+      if (goLeft == true) {
+        pumpState = 0;
+      }
+      if (goRight == true) {
+        pumpState = 1;
+      }
     }
   }
 
@@ -78,13 +83,13 @@ class Character {
     //Kills gravity
     for (int i = 0; i < p.length; i++) {
       //platformMemory is stored from the main file and makes it so that the character can have collison with all platforms
-      if (charPos.y >= platformMemoryY[i] -20 && charPos.y <= platformMemoryY[i] +10 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
+      if (charPos.y >= platformMemoryY[i] -25 && charPos.y <= platformMemoryY[i] -10 && charPos.x >= platformMemoryX[i] -30 && charPos.x <= platformMemoryX[i] +30) {
         falling = false;
         //Resets the wolfTime if the player is on a platform
         wolfTimer = 0;
         charVelo.y = 0;
         //Teleports character to the top of the platform so their actually on it
-        charPos.y = platformMemoryY[i] -20;
+        charPos.y = platformMemoryY[i] -25;
         charGravity = 0;
         //Counts until your able to jump again (only about 5 frames)
         jumpTimer++;
@@ -125,6 +130,8 @@ class Character {
     //Teleports character back onto the screen if they fall too far down, damages them as well
     if (charPos.y > 850) {
       charPos.y = 250;
+      //Sets character to a damaged look
+      pumpState = 2;
       if (damageCooldown == false) {
         //damages character if they fall and the cooldown hasn't been triggered
         playerHealth.remove(0);

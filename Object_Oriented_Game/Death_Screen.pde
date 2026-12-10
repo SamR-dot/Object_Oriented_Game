@@ -38,7 +38,7 @@ class DeathScreen {
         platformJumpPadCount = platformJumpPadCount + 3;
       }
       //When respawning player will always start on a platform
-      c = new Character(platformMemoryX[0], platformMemoryY[0], 2, 0, 0, 0, 0.2, 0);
+      c = new Character(platformMemoryX[0], platformMemoryY[0] -25, 2, 0, 0, 0, 0.2, 0);
       //Sets boss back to alive
       bossDead = false;
 
