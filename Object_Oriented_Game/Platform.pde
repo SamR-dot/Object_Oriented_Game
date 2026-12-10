@@ -8,7 +8,7 @@ class Platform{
   
   void display(){
     rectMode(CENTER);
-    //Creates character's body
+    //Creates platform and the small clouds around it
     fill(clouds);
     rect(platPos.x, platPos.y, 50, 20);
     ellipse(platPos.x -20, platPos.y + 8, 30, 15);

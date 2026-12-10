@@ -1,3 +1,8 @@
+//Hello, welcome to my Object Oriented Game; a boss battle!!!
+//Controls: A/Right Arrow = Move right      D/Left Arrow = Move left
+//          Spacebar = Jump                 W = Fires Harpoon when on them
+//          P = Resets the game upon  a win or a loss
+
 //Welcome to the colour palet section, everything WILL be consistent
 color skyline = color(165, 125, 255);
 color clouds = color(225, 220, 210);
@@ -244,27 +249,30 @@ void keyPressed() {
   }
   //Temp button to check if boss hand attack works
   if (key == 'w' && harpoonTimer >= 300 && isOnHarpoon == true) {
-    println("Pain to You");
+    //println("Pain to You");
     bheal.damage();
     harpoonTimer = 0;
     fireHarpoon = false;
   }
+  
+  ////////////////////////DEV KEYS; ONLY USE IF TESTING//////////////////////////////////////////////
+  
   //Temp button to check if boss hand attack works
-  if (key == 'k') {
-    println("Attack Dammit");
-    attackHandOn = !attackHandOn;
-  }
+  //if (key == 'k') {
+  //  println("Attack Dammit");
+  //  attackHandOn = !attackHandOn;
+  //}
   //Temp button to check if boss bomb attack works
-  if (key == 'l') {
-    println("Attack Dammit 2");
-    attackBombOn = !attackBombOn;
-  }
+  //if (key == 'l') {
+  //  println("Attack Dammit 2");
+  //  attackBombOn = !attackBombOn;
+  //}
   //Temp button that removes player health
-  if (key == 'o') {
-    println("Hurts");
-    playerHealth.remove(0);
-    healthCount--;
-  }
+  //if (key == 'o') {
+  //  println("Hurts");
+  //  playerHealth.remove(0);
+  //  healthCount--;
+  //}
 }
 
 void keyReleased() {

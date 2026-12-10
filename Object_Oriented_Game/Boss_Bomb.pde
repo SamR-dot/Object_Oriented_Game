@@ -47,7 +47,7 @@ class BossBomb {
         if (damageCooldown == false) {
           //The hitbox of the hand (It's alot)
           if (bombPos.x +20 >= playerMemoryX && bombPos.x -20 <= playerMemoryX && bombPos.y +motion +20 >= playerMemoryY && bombPos.y +motion -20 <= playerMemoryY) {
-            println("Bombed ME");
+            //println("Bombed ME");
             //Trigger the bomb to explode and hang out for a sec
             explode = true;
             locationCharX = playerMemoryX;
@@ -62,7 +62,7 @@ class BossBomb {
       speed = speed + bombAccel;
       //Lets all the bombs fall off screen before ending
       if (speed >= height + 600) {
-        println("Boom");
+        //println("Boom");
         attackBombOn = false;
       }
     }

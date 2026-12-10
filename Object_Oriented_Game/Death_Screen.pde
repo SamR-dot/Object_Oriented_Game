@@ -1,7 +1,7 @@
 class DeathScreen {
 
   void display() {
-    println("Your dead nerd");
+    //println("Your dead nerd");
     //Creates a black screen with instruction on what to do next
     rectMode(CORNERS);
     fill(0);
@@ -10,7 +10,7 @@ class DeathScreen {
     text("You've died! Press P to Respawn", width/2 -width/5, height/2);
     //Pressing P will respawn the player and reset the game
     if (key == 'p') {
-      println("Hurts");
+      //println("Hurts");
       platformHarpoonCount = 3;
       platformJumpPadCount = 2;
       for (int i = 0; i < 4; i++) {

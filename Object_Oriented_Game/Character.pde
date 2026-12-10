@@ -58,7 +58,7 @@ class Character {
     //Checks how high the player has jumped or if they are falling; if either are true the player can't jump again
     if (padBoosted == true) {
       //launches the player into the sky
-      println("Boing");
+      //println("Boing");
       charBoost = -10;
       charGravity = gravityCheckpoint;
       padBoosted = false;

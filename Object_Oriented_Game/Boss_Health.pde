@@ -22,7 +22,7 @@ class BossHealth {
     rect(420, 80, 480, 780);
     //Death message (Win screen will go here)
     if (bossDead == true) {
-      println("ARGH, THATS IN THE TOP FIVE!");
+      //println("ARGH, THATS IN THE TOP FIVE!");
     } else {
       //My goal was to create an almost water like health effect, had to look through old class notes on how noise worked for these
       //Back health valve
@@ -38,16 +38,18 @@ class BossHealth {
   }
 
   void spinTheValve() {
+    //Resets the bosses health
     frontValve = 0;
     midValve = 0;
     backValve = 0;
   }
 
   void damage() {
+    //Lowers the bosses health in different increments
     frontValve = frontValve +40;
     midValve = midValve +40.4;
     backValve = backValve +41;
-    println(frontValve);
+    //println(frontValve);
     if (frontValve >= 670) {
       bossDead = true;
     }

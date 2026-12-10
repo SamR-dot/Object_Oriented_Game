@@ -1,6 +1,6 @@
 class WinScreen {
   void display() {
-    println("You win nerd");
+    //println("You win nerd");
     //Creates a white screen with instruction on what to do next
     rectMode(CORNERS);
     fill(255);
@@ -9,7 +9,7 @@ class WinScreen {
     text("You've won! Press P to Respawn", width/2 -width/5, height/2);
     //Pressing P will respawn the player and reset the game
     if (key == 'p') {
-      println("YIPPEE");
+      //println("YIPPEE");
       platformHarpoonCount =3;
       platformJumpPadCount =2;
       //If the player has leftover health, this will remove them based on how much you had at the time
