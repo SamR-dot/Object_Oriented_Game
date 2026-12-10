@@ -18,9 +18,8 @@ class BossHand {
   void display() {
     //If false, attack isn't heppening
     if (attackHandOn == false) {
-      rectMode(CENTER);
-      fill(255, 255, 10);
-      rect(bosHanPos.x, bosHanPos.y, 50, 75);
+      imageMode(CENTER);
+      image(openHandR, bosHanPos.x, bosHanPos.y, 75, 100);
       punchTimer = 0;
       speed = 100;
       motion = 0;
@@ -34,9 +33,8 @@ class BossHand {
       punchTimer++;
       //The fist will follow the character's location before the punch
       if (punchTimer < 100) {
-        rectMode(CENTER);
-        fill(255, 255, 10);
-        rect(bosHanPos.x, playerMemoryY, 100, 150);
+        imageMode(CENTER);
+        image(fist, bosHanPos.x, playerMemoryY, 100, 150);
         //This will remember the last location of the character when it strikes
         locationChar = playerMemoryY;
       }
@@ -44,7 +42,7 @@ class BossHand {
       if (punchTimer >= 100) {
         //Code here is assisted from a previous assignment (See TV Toy Prototype)
         while (motion > speed && speed > -300) {
-          rect(bosHanPos.x +motion, locationChar, 100, 150);
+          image(fist, bosHanPos.x +motion, locationChar, 100, 150);
           //Damage Hit detection
           if (damageCooldown == false) {
             //The hitbox of the hand (It's alot)

@@ -17,6 +17,11 @@ WinScreen ws;
 
 //PImages so I can remeber them
 PImage playerHeart;
+PImage bomb;
+PImage explostion;
+PImage openHandL;
+PImage openHandR;
+PImage fist;
 
 //Remebers where the player is so other classes can reference it
 float playerMemoryY;
@@ -65,6 +70,7 @@ boolean falling;
 
 void setup() {
   size(500, 800);
+  //Class/array setups
   b = new Boss();
   bossBomb = new ArrayList<BossBomb>();
   bh = new BossHand(330, 100, 0, 0);
@@ -80,6 +86,11 @@ void setup() {
   
   //PImage Initializing
   playerHeart = loadImage("PlayerHeart.png");
+  bomb = loadImage("Bomb.png");
+  explostion = loadImage("Explostion.pn");
+  openHandL = loadImage("HandOpenL.png");
+  openHandR = loadImage("HandOpenR.png");
+  fist = loadImage("Fist.png");
   
   //Initialize bombs
   for (int i = 0; i < 12; i++) {

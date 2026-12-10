@@ -16,9 +16,8 @@ class BossBomb {
 
   void handDisplay() {
     //Makes the hand so the boss has two hands
-    rectMode(CENTER);
-    fill(255, 255, 10);
-    rect(70, 100, 50, 75);
+    imageMode(CENTER);
+    image(openHandL, 70, 100, 75, 100);
   }
 
   void bombObject() {
@@ -38,9 +37,11 @@ class BossBomb {
         //If a bomb has exploded, it will sit in the air, otherwise it is consitered active
         if (explode == true) {
           fill(100, 0, 0);
-          ellipse(locationCharX, locationCharY, 40, 40);
+          imageMode(CENTER);
+          //image(explostion, locationCharX, locationCharY);
         } else {
-          ellipse(bombPos.x, bombPos.y + motion, 20, 20);
+          imageMode(CENTER);
+          image(bomb, bombPos.x, bombPos.y + motion, 20, 20);
         }
         //Damage Hit detection
         if (damageCooldown == false) {
