@@ -90,24 +90,27 @@ class Character {
         jumpTimer++;
 
         //Checks if it's on the harpoon
-        if (i == 3 || i == 6 || i == 9) {
-          if (i == 3) {
-            harpoonCheck = 0;
+        //If statement here to make sure that the models switch correctly
+        if (fireHarpoon == true) {
+          if (i == 3 || i == 6 || i == 9) {
+            if (i == 3) {
+              harpoonCheck = 0;
+            }
+            if (i == 6) {
+              harpoonCheck = 1;
+            }
+            if (i == 9) {
+              harpoonCheck = 2;
+            }
+            if (charPos.y >= platformMemoryY[i] -80 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -20 && charPos.x <= platformMemoryX[i] +20) {
+              isOnHarpoon = true;
+            }
           }
-          if (i == 6) {
-            harpoonCheck = 1;
-          }
-          if (i == 9) {
-            harpoonCheck = 2;
-          }
-          if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -15 && charPos.x <= platformMemoryX[i] +15) {
-            isOnHarpoon = true;
-          }
-        }
-        //Checks if player is on a jump pad
-        if (i == 2 || i == 5 || i == 8) {
-          if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -25 && charPos.x <= platformMemoryX[i] +25) {
-            padBoosted = true;
+          //Checks if player is on a jump pad
+          if (i == 2 || i == 5 || i == 8) {
+            if (charPos.y >= platformMemoryY[i] -60 && charPos.y <= platformMemoryY[i] -20 && charPos.x >= platformMemoryX[i] -25 && charPos.x <= platformMemoryX[i] +25) {
+              padBoosted = true;
+            }
           }
         }
       } else {

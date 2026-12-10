@@ -23,8 +23,7 @@ PImage daBoss;
 PImage openHandL;
 PImage openHandR;
 PImage fist;
-PImage harpoonFull;
-PImage harpoonEmpty;
+PImage[] harpoonShot;
 
 //Remebers where the player is so other classes can reference it
 float playerMemoryY;
@@ -86,7 +85,7 @@ void setup() {
   ws = new WinScreen();
   platformMemoryX = new float[12];
   platformMemoryY = new float[12];
-  
+
   //PImage Initializing
   playerHeart = loadImage("PlayerHeart.png");
   bomb = loadImage("Bomb.png");
@@ -95,9 +94,13 @@ void setup() {
   openHandL = loadImage("HandOpenL.png");
   openHandR = loadImage("HandOpenR.png");
   fist = loadImage("Fist.png");
-  harpoonFull = loadImage("HarpoonFull.png");
-  harpoonEmpty = loadImage("HarpoonEmpty.png");
-  
+
+  harpoonShot = new PImage[2];
+
+  for (int i = 0; i < harpoonShot.length; i++) {
+    harpoonShot[i] = loadImage("Harpoon" + (i + 1) + ".png");
+  }
+
   //Initialize bombs
   for (int i = 0; i < 12; i++) {
     bossBomb.add(new BossBomb(random(10, 390), random(10, 175), random(6, 10)));
@@ -215,7 +218,6 @@ void draw() {
 
     //Checking for players death
     ds.death();
-    println(jumpTimer);
   }
 }
 
