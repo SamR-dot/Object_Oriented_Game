@@ -40,9 +40,10 @@ class BossHand {
       }
       //When the punch is ready
       if (punchTimer >= 100) {
-        //Code here is assisted from a previous assignment (See TV Toy Prototype)
+        //Code here is assisted from a previous assignment (See TV Toy Prototype: Line 505)
         while (motion > speed && speed > -300) {
           image(fist, bosHanPos.x +motion, locationChar, 100, 150);
+          //Code from previous assignment ends here
           //Damage Hit detection
           if (damageCooldown == false) {
             //The hitbox of the hand (It's alot)
