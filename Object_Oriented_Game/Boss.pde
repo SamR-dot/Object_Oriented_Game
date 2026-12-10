@@ -1,9 +1,9 @@
 class Boss {
 
   void display() {
-    rectMode(CORNERS);
+    imageMode(CENTER);
     fill(0, 200, 210);
-    rect(15, 15, 385, 175);
+    image(daBoss, 200, 90, 400, 200);
   }
 
   void attack() {

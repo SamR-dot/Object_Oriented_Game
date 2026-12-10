@@ -19,9 +19,12 @@ WinScreen ws;
 PImage playerHeart;
 PImage bomb;
 PImage explostion;
+PImage daBoss;
 PImage openHandL;
 PImage openHandR;
 PImage fist;
+PImage harpoonFull;
+PImage harpoonEmpty;
 
 //Remebers where the player is so other classes can reference it
 float playerMemoryY;
@@ -87,10 +90,13 @@ void setup() {
   //PImage Initializing
   playerHeart = loadImage("PlayerHeart.png");
   bomb = loadImage("Bomb.png");
-  explostion = loadImage("Explostion.pn");
+  explostion = loadImage("Explostion.png");
+  daBoss = loadImage("DaBoss.png");
   openHandL = loadImage("HandOpenL.png");
   openHandR = loadImage("HandOpenR.png");
   fist = loadImage("Fist.png");
+  harpoonFull = loadImage("HarpoonFull.png");
+  harpoonEmpty = loadImage("HarpoonEmpty.png");
   
   //Initialize bombs
   for (int i = 0; i < 12; i++) {
@@ -100,7 +106,7 @@ void setup() {
   //Creates the locations for the platforms, and stores them as arrays so they can be used for the character
   for (int i = 0; i < p.length; i++) {
     platformMemoryX[i] = random(50, 350);
-    platformMemoryY[i] = random(200, 800);
+    platformMemoryY[i] = random(250, 800);
   }
   //Inputs the locations for each platform
   for (int i = 0; i < p.length; i++) {

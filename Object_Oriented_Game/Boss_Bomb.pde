@@ -38,7 +38,7 @@ class BossBomb {
         if (explode == true) {
           fill(100, 0, 0);
           imageMode(CENTER);
-          //image(explostion, locationCharX, locationCharY);
+          image(explostion, locationCharX, locationCharY, 80, 80);
         } else {
           imageMode(CENTER);
           image(bomb, bombPos.x, bombPos.y + motion, 20, 20);

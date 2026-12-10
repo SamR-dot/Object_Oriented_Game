@@ -46,7 +46,8 @@ class BossHand {
           //Damage Hit detection
           if (damageCooldown == false) {
             //The hitbox of the hand (It's alot)
-            if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
+            if (bosHanPos.x +motion +50 >= playerMemoryX && bosHanPos.x +motion -50 <= playerMemoryX 
+            && locationChar+75 >= playerMemoryY && locationChar-75 <= playerMemoryY) {
               println("Hit ME");
               playerHealth.remove(0);
               healthCount--;
@@ -55,7 +56,7 @@ class BossHand {
           }
           motion = motion -1;
         }
-        speed = speed -3;
+        speed = speed -4;
         //Sets the hand back to it's neutral state
         if (speed <= -300) {
           println("Punched");

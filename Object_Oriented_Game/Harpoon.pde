@@ -21,8 +21,7 @@ class Harpoon {
   }
 
   void display() {
-    rectMode(CENTER);
-    fill(150, 225, 35);
-    rect (harpPos.x, harpPos.y -30, 25, 40);
+    imageMode(CENTER);
+    image (harpoonFull, harpPos.x, harpPos.y -30, 40, 55);
   }
 }
